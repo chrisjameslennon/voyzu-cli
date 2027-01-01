@@ -1,0 +1,24 @@
+name: CLI Tests
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Run standalone CLI tests
+        run: npm test
+      - name: Check command help
+        run: node src/cli.mjs --help
+
+      - name: Typecheck CLI
+        if: always()
+        run: npm run typecheck
